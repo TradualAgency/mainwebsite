@@ -138,9 +138,20 @@ export function ArrowLink({
   );
 }
 
-/** Een #anker blijft een gewone <a> (geen locale-prefix, geen client-navigatie); de rest gaat via next-intl. */
+/**
+ * Een #anker, mailto:, tel: of externe http(s)-link blijft een gewone <a> (geen locale-prefix,
+ * geen client-navigatie); externe links openen in een nieuw tabblad, zoals in portable-text.
+ * De rest gaat via next-intl.
+ */
 function V3Link({ href, className, children }: { href: string; className?: string; children: React.ReactNode }) {
-  if (href.startsWith("#")) {
+  if (/^https?:\/\//.test(href)) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+        {children}
+      </a>
+    );
+  }
+  if (href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:")) {
     return (
       <a href={href} className={className}>
         {children}
