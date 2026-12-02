@@ -21,47 +21,9 @@
       "step": "Step {n} of {total}",
       "primary": "Book an intro call",
       "secondary": "View all services"
-    },
-    "industryHero": {
-      "eyebrow": "Industries",
-      "primary": "Request a Revenue Leak Audit",
-      "secondary": "All industries"
-    }
-  },
-  "ServicesPage": {
-    "metadata": {
-      "title": "Services",
-      "description": "Four services, one route: Revenue Leak Audit, Stack Rebuild, Performance Layer, and Agentic Readiness. You start by measuring, then you fix what costs the most."
-    },
-    "hero": {
-      "eyebrow": "Services",
-      "title": "Four services. One route to more revenue from the same traffic.",
-      "lede": "You start by measuring. Then you fix what demonstrably costs the most. Then you keep it that way."
-    },
-    "route": {
-      "eyebrow": "The route",
-      "title": "Audit → Rebuild → Performance Layer → Agentic Readiness"
-    },
-    "all": {
-      "eyebrow": "All services",
-      "title": "Choose your starting point",
-      "intro": "Most brands start with the audit: it delivers the case for everything that comes after."
-    },
-    "cta": {
-      "eyebrow": "Starting point",
-      "heading": "Start with the Revenue Leak Audit.",
-      "body": "That's the service that underpins the rest of the route, with numbers, not assumptions.",
-      "primary": "Request a Revenue Leak Audit",
-      "secondary": "Book an intro call"
     }
   },
   "ServiceDetail": {
-    "shared": {
-      "questionsEyebrow": "Questions",
-      "questionsTitle": "What people often ask us",
-      "nextStepEyebrow": "Next step",
-      "bookIntroCall": "Book an intro call"
-    },
     "revenue-leak-audit": {
       "qualifier": {
         "eyebrow": "Who this is for",
@@ -74,66 +36,6 @@
       "process": {
         "eyebrow": "How it works",
         "title": "From scan to business case"
-      }
-    },
-    "stack-rebuild": {
-      "qualifier": {
-        "eyebrow": "When yes, when not",
-        "title": "Is this your starting point?"
-      },
-      "checklist": {
-        "eyebrow": "What you get",
-        "title": "Structural recovery, not another patch"
-      },
-      "process": {
-        "eyebrow": "How it works",
-        "title": "From audit to rebuilt foundation"
-      },
-      "cta": {
-        "heading": "After the rebuild",
-        "secondary": "View Performance Layer"
-      }
-    },
-    "performance-layer": {
-      "qualifier": {
-        "eyebrow": "Who this is for",
-        "title": "When a retainer is the right fit"
-      },
-      "checklist": {
-        "eyebrow": "What you get every month",
-        "title": "Measure, prioritize, build, test"
-      },
-      "process": {
-        "eyebrow": "The monthly rhythm",
-        "title": "The same rhythm every month"
-      },
-      "cta": {
-        "heading": "What comes after",
-        "secondary": "View Agentic Readiness"
-      }
-    },
-    "agentic-readiness": {
-      "pillars": {
-        "eyebrow": "Two pillars",
-        "title": "Two sides of the same shift",
-        "link": "View {name}"
-      },
-      "qualifier": {
-        "eyebrow": "Who this is for",
-        "title": "Does this sound familiar?"
-      },
-      "scan": {
-        "eyebrow": "How to start"
-      },
-      "process": {
-        "eyebrow": "How it works",
-        "title": "Show first, then build small"
-      },
-      "cta": {
-        "eyebrow": "Where to start",
-        "heading": "Start with the Agentic Readiness Scan.",
-        "body": "You see where agents find you today and where they don't, and which processes suit an agent. Haven't had an audit yet? Then the Revenue Leak Audit is the starting point of the entire route.",
-        "secondary": "View the Revenue Leak Audit"
       }
     }
   },
@@ -181,61 +83,6 @@
     },
     "og": {
       "title": "Your store is leaking revenue. We do the autopsy."
-    }
-  },
-  "IndustriesPage": {
-    "metadata": {
-      "title": "Industries",
-      "description": "Auto & Parts, B2B & Wholesale, Retail & Homegoods, and Food & Beverage. The same five-layer model, applied where each sector actually leaks revenue."
-    },
-    "hero": {
-      "eyebrow": "Industries",
-      "title": "Same five layers. Different places the money leaks.",
-      "lede": "Every e-commerce store leaks revenue somewhere between demand and checkout. Where it leaks hardest depends on what you sell. These are the four sectors where we see the same patterns often enough to know where to look first."
-    },
-    "sectors": {
-      "eyebrow": "Four sectors",
-      "title": "Where we go deep",
-      "intro": "Not a different service per sector. The same route, pointed at the layer that costs you the most."
-    },
-    "faq": {
-      "eyebrow": "Questions",
-      "title": "What people ask us about this"
-    },
-    "cta": {
-      "eyebrow": "Starting point",
-      "heading": "Whichever sector you're in, you start by measuring.",
-      "body": "The Revenue Leak Audit scans all five layers and translates every finding into an amount per month and per year.",
-      "primary": "Request a Revenue Leak Audit",
-      "secondary": "View all services"
-    }
-  },
-  "IndustryDetail": {
-    "signals": {
-      "eyebrow": "Familiar?",
-      "title": "Signals we see in {name}"
-    },
-    "qualifier": {
-      "eyebrow": "Who this is for",
-      "title": "Is this you?"
-    },
-    "fix": {
-      "eyebrow": "What we fix",
-      "title": "What we go after first"
-    },
-    "approach": {
-      "eyebrow": "Where to start",
-      "title": "How we'd approach it",
-      "intro": "Same route as always: measure first, then fix what demonstrably costs the most."
-    },
-    "faq": {
-      "eyebrow": "Questions",
-      "title": "What people in this sector ask us"
-    },
-    "cta": {
-      "eyebrow": "Next step",
-      "primary": "Request a Revenue Leak Audit",
-      "secondary": "View all industries"
     }
   },
   "RevenueLeakPage": {

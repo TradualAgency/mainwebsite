@@ -32,7 +32,7 @@ export const industriesFaqs: Faq[] = [
   {
     question: "Is an industry page a different service?",
     answer:
-      "No. Same four services, same model. What changes is which layer usually costs you the most, and therefore where an audit goes deepest.",
+      "No. Same services, same model. What changes is which layer usually costs you the most, and therefore where an audit goes deepest.",
   },
   {
     question: "We sit between two of these. Which one applies?",

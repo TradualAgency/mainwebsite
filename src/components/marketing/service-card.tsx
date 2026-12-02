@@ -1,10 +1,10 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { ArrowRight } from "lucide-react";
-import type { Service } from "@/content/types";
+import type { ServiceSummary } from "@/content/types";
 
 interface ServiceCardProps {
-  service: Service;
+  service: ServiceSummary;
   tone?: "light" | "dark";
 }
 
@@ -41,7 +41,7 @@ export function ServiceCard({ service, tone = "dark" }: ServiceCardProps) {
 }
 
 interface ServiceCardGridProps {
-  services: Service[];
+  services: ServiceSummary[];
   tone?: "light" | "dark";
   columns?: 3 | 4;
 }

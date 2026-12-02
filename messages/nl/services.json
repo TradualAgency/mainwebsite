@@ -19,49 +19,11 @@
     },
     "serviceHero": {
       "step": "Stap {n} van {total}",
-      "primary": "Plan een kennismaking",
+      "primary": "Plan een gesprek",
       "secondary": "Alle diensten"
-    },
-    "industryHero": {
-      "eyebrow": "Sectoren",
-      "primary": "Vraag een Revenue Leak Audit aan",
-      "secondary": "Alle sectoren"
-    }
-  },
-  "ServicesPage": {
-    "metadata": {
-      "title": "Diensten",
-      "description": "Vier diensten, één route: Revenue Leak Audit, Stack Rebuild, Performance Layer en Agentic Readiness. Je begint met meten, daarna herstel je wat het meeste kost."
-    },
-    "hero": {
-      "eyebrow": "Diensten",
-      "title": "Vier diensten. Eén route naar meer omzet uit hetzelfde verkeer.",
-      "lede": "Je begint met meten. Daarna herstel je wat aantoonbaar het meeste kost. Daarna houd je het zo."
-    },
-    "route": {
-      "eyebrow": "De route",
-      "title": "Audit → Rebuild → Performance Layer → Agentic Readiness"
-    },
-    "all": {
-      "eyebrow": "Alle diensten",
-      "title": "Kies je startpunt",
-      "intro": "De meeste merken beginnen met de audit: die levert de onderbouwing voor alles wat daarna komt."
-    },
-    "cta": {
-      "eyebrow": "Startpunt",
-      "heading": "Begin met de Revenue Leak Audit.",
-      "body": "Dat is de dienst die de rest van de route onderbouwt, met cijfers, niet met aannames.",
-      "primary": "Vraag een Revenue Leak Audit aan",
-      "secondary": "Plan een kennismaking"
     }
   },
   "ServiceDetail": {
-    "shared": {
-      "questionsEyebrow": "Vragen",
-      "questionsTitle": "Wat mensen ons vaak vragen",
-      "nextStepEyebrow": "Volgende stap",
-      "bookIntroCall": "Plan een kennismaking"
-    },
     "revenue-leak-audit": {
       "qualifier": {
         "eyebrow": "Voor wie dit is",
@@ -74,66 +36,6 @@
       "process": {
         "eyebrow": "Hoe het werkt",
         "title": "Van scan naar businesscase"
-      }
-    },
-    "stack-rebuild": {
-      "qualifier": {
-        "eyebrow": "Wanneer wel, wanneer niet",
-        "title": "Is dit jouw startpunt?"
-      },
-      "checklist": {
-        "eyebrow": "Wat je krijgt",
-        "title": "Structureel herstel, geen zoveelste pleister"
-      },
-      "process": {
-        "eyebrow": "Hoe het werkt",
-        "title": "Van audit naar herbouwde fundering"
-      },
-      "cta": {
-        "heading": "Na de rebuild",
-        "secondary": "Bekijk Performance Layer"
-      }
-    },
-    "performance-layer": {
-      "qualifier": {
-        "eyebrow": "Voor wie dit is",
-        "title": "Wanneer een retainer de juiste keuze is"
-      },
-      "checklist": {
-        "eyebrow": "Wat je elke maand krijgt",
-        "title": "Meten, prioriteren, bouwen, testen"
-      },
-      "process": {
-        "eyebrow": "Het maandelijkse ritme",
-        "title": "Elke maand hetzelfde ritme"
-      },
-      "cta": {
-        "heading": "Wat erna komt",
-        "secondary": "Bekijk Agentic Readiness"
-      }
-    },
-    "agentic-readiness": {
-      "pillars": {
-        "eyebrow": "Twee pijlers",
-        "title": "Twee kanten van dezelfde verschuiving",
-        "link": "Bekijk {name}"
-      },
-      "qualifier": {
-        "eyebrow": "Voor wie dit is",
-        "title": "Herken je dit?"
-      },
-      "scan": {
-        "eyebrow": "Zo begin je"
-      },
-      "process": {
-        "eyebrow": "Hoe het werkt",
-        "title": "Eerst laten zien, dan klein bouwen"
-      },
-      "cta": {
-        "eyebrow": "Startpunt",
-        "heading": "Begin met de Agentic Readiness Scan.",
-        "body": "Je ziet waar agents je nu wel en niet vinden, en welke processen geschikt zijn voor een agent. Nog geen audit gehad? Dan is de Revenue Leak Audit het startpunt van de hele route.",
-        "secondary": "Bekijk de Revenue Leak Audit"
       }
     }
   },
@@ -181,61 +83,6 @@
     },
     "og": {
       "title": "Je webshop lekt omzet. Wij doen de autopsie."
-    }
-  },
-  "IndustriesPage": {
-    "metadata": {
-      "title": "Sectoren",
-      "description": "Auto & Onderdelen, B2B & Groothandel, Retail & Wonen en Food & Beverage. Hetzelfde vijflagenmodel, toegepast waar elke sector daadwerkelijk omzet lekt."
-    },
-    "hero": {
-      "eyebrow": "Sectoren",
-      "title": "Dezelfde vijf lagen. Andere plekken waar het geld weglekt.",
-      "lede": "Elke webshop lekt ergens tussen vraag en checkout omzet. Waar het het hardst lekt, hangt af van wat je verkoopt. Dit zijn de vier sectoren waar we dezelfde patronen vaak genoeg zien om te weten waar we eerst moeten kijken."
-    },
-    "sectors": {
-      "eyebrow": "Vier sectoren",
-      "title": "Waar we de diepte in gaan",
-      "intro": "Geen andere dienst per sector. Dezelfde route, gericht op de laag die jou het meeste kost."
-    },
-    "faq": {
-      "eyebrow": "Vragen",
-      "title": "Wat mensen ons hierover vragen"
-    },
-    "cta": {
-      "eyebrow": "Startpunt",
-      "heading": "In welke sector je ook zit, je begint met meten.",
-      "body": "De Revenue Leak Audit scant alle vijf de lagen en vertaalt elke bevinding naar een bedrag per maand en per jaar.",
-      "primary": "Vraag een Revenue Leak Audit aan",
-      "secondary": "Alle diensten"
-    }
-  },
-  "IndustryDetail": {
-    "signals": {
-      "eyebrow": "Herkenbaar?",
-      "title": "Signalen die we zien in {name}"
-    },
-    "qualifier": {
-      "eyebrow": "Voor wie dit is",
-      "title": "Ben jij dit?"
-    },
-    "fix": {
-      "eyebrow": "Wat we herstellen",
-      "title": "Waar we als eerste op jagen"
-    },
-    "approach": {
-      "eyebrow": "Waar te beginnen",
-      "title": "Hoe we het zouden aanpakken",
-      "intro": "Dezelfde route als altijd: eerst meten, dan herstellen wat aantoonbaar het meeste kost."
-    },
-    "faq": {
-      "eyebrow": "Vragen",
-      "title": "Wat mensen in deze sector ons vragen"
-    },
-    "cta": {
-      "eyebrow": "Volgende stap",
-      "primary": "Vraag een Revenue Leak Audit aan",
-      "secondary": "Alle sectoren"
     }
   },
   "RevenueLeakPage": {

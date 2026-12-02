@@ -4,7 +4,15 @@
 
 import type { LucideIcon } from "lucide-react";
 
-export type ServiceId = "revenue-leak-audit" | "stack-rebuild" | "performance-layer" | "agentic-readiness";
+export type ServiceId =
+  | "revenue-leak-audit"
+  | "stack-rebuild"
+  | "performance-layer"
+  | "predictive-layer"
+  | "agentic-readiness";
+// Diensten met volledige legacy-copy (ServiceCopy). Predictive Layer heeft alleen een
+// samenvatting in het register; zijn pagina haalt de rest uit src/content/service-pages.
+export type DetailedServiceId = Exclude<ServiceId, "predictive-layer">;
 export type IndustryId = "auto-parts" | "b2b-wholesale" | "retail-homegoods" | "food-beverage";
 
 export type Faq = { question: string; answer: string };
@@ -23,7 +31,7 @@ export type ProcessStep = {
 export type ServiceMeta = {
   id: ServiceId;
   slug: string;
-  funnelStep: 1 | 2 | 3 | 4;
+  funnelStep: 1 | 2 | 3 | 4 | 5;
   icon: LucideIcon;
   afterThisHref: string;
   // Beeldpaden per processtap, in dezelfde volgorde als `process` in de copy.
@@ -59,6 +67,22 @@ export type ServiceCopy = {
 
 export type EntryOffer = { name: string; intro: string; items: string[] };
 
+// Registerdeel van een dienst: wat nav, footer, sitemap, kaarten en metadata nodig hebben.
+// Elke dienst heeft dit; alleen de diensten in DetailedServiceId hebben daarnaast de volledige
+// ServiceCopy.
+export type ServiceSummaryCopy = Pick<
+  ServiceCopy,
+  "name" | "seoTitle" | "seoDescription" | "shortName" | "oneLiner" | "navDescription"
+>;
+
+export type ServiceSummary = Pick<ServiceMeta, "id" | "slug" | "funnelStep" | "icon"> & ServiceSummaryCopy;
+
+// Vorm van servicesCopy per taal: volledige copy voor de bestaande diensten, alleen de
+// samenvatting voor predictive-layer.
+export type ServicesCopy = {
+  [K in ServiceId]: K extends DetailedServiceId ? ServiceCopy : ServiceSummaryCopy;
+};
+
 export type Service = Omit<ServiceMeta, "processImages"> &
   Omit<ServiceCopy, "process"> & { process: ProcessStep[] };
 
@@ -76,7 +100,8 @@ export type PillarId = "agentic-commerce" | "ai-agents";
 export type PillarMeta = {
   id: PillarId;
   // De dienst waar deze pijler onder valt; zijn naam komt in de hero-eyebrow.
-  parent: ServiceId;
+  // DetailedServiceId: pijlerpagina's lezen naam en pad van hun dienst via getServiceById.
+  parent: DetailedServiceId;
   // Volledig pad, net als Service.slug.
   slug: string;
   icon: LucideIcon;
@@ -214,11 +239,19 @@ export type NavLink = { label: string; href: string };
 
 export type NavMegaChild = NavLink & {
   description: string;
-  icon: LucideIcon;
+  // Diepere links onder dit item, zoals de pijlers onder Agentic Readiness.
+  children?: NavLink[];
+  // Klein mono-label boven de titel (de klantnaam bij een case).
+  eyebrow?: string;
+  // Thumbnail-URL, alleen bij cases.
+  image?: string;
 };
 
 export type NavMegaItem = NavLink & {
   children: NavMegaChild[];
+  // Hoe het paneel de cellen toont: genummerd (diensten, sectoren), als case met beeld,
+  // of als gewone linkcel.
+  layout: "indexed" | "cases" | "plain";
   panelIntro: string;
   panelCta: NavLink;
 };
@@ -233,11 +266,21 @@ export type NavCopy = {
   about: string;
   insights: string;
   contact: string;
+  bookCall: string;
   servicesPanelIntro: string;
   servicesPanelCta: string;
   industriesPanelIntro: string;
   industriesPanelCta: string;
-  headerCta: string;
+  ourWorkPanelIntro: string;
+  ourWorkPanelCta: string;
+  aboutPanelIntro: string;
+  aboutPanelCta: string;
+  aboutDescription: string;
+  insightsDescription: string;
+  contactDescription: string;
+  bookCallDescription: string;
+  // Primaire knop in de header ("Request audit"); de secundaire is bookCall.
+  primaryCta: string;
 };
 
 export function isMegaItem(item: NavItem): item is NavMegaItem {

@@ -1,10 +1,23 @@
-import { Activity, Bot, Gauge, Handshake, Headset, Inbox, PackageSearch, ShoppingBag, Workflow, Wrench } from "lucide-react";
+import {
+  Activity,
+  Bot,
+  Gauge,
+  Handshake,
+  Headset,
+  Inbox,
+  LineChart,
+  PackageSearch,
+  ShoppingBag,
+  Workflow,
+  Wrench,
+} from "lucide-react";
 import type { PillarId, PillarMeta, ServiceId, ServiceMeta } from "../types";
 
 export const SERVICE_ORDER: ServiceId[] = [
   "revenue-leak-audit",
   "stack-rebuild",
   "performance-layer",
+  "predictive-layer",
   "agentic-readiness",
 ];
 
@@ -53,10 +66,20 @@ export const serviceMeta: Record<ServiceId, ServiceMeta> = {
       "/images/contact-cta-img.png",
     ],
   },
+  // Nieuwe dienst naast de Performance Layer, genummerd als stap 4 (zoals in het megamenu).
+  // Geen legacy-procesbeelden: de pagina staat in src/content/service-pages.
+  "predictive-layer": {
+    id: "predictive-layer",
+    slug: "/services/predictive-layer",
+    funnelStep: 4,
+    icon: LineChart,
+    afterThisHref: "/services/agentic-readiness",
+    processImages: [],
+  },
   "agentic-readiness": {
     id: "agentic-readiness",
     slug: "/services/agentic-readiness",
-    funnelStep: 4,
+    funnelStep: 5,
     icon: Bot,
     afterThisHref: "/services",
     processImages: [

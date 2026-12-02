@@ -8,7 +8,14 @@ import { site } from "@/content/site";
 import type { Locale } from "@/i18n/routing";
 import { staticAlternates } from "@/lib/seo";
 
-type Props = { params: Promise<{ locale: Locale }> };
+type Props = {
+  params: Promise<{ locale: Locale }>;
+  searchParams: Promise<{ for?: string | string[] }>;
+};
+
+// ?for=audit komt van de aanvraagknoppen op /services/revenue-leak-audit: de notificatiemail
+// krijgt een eigen bron en het kalenderpaneel de audit-titel in plaats van de kennismaking.
+const AUDIT_SOURCE = "revenue-leak-audit-site";
 
 // De eerste kalendermaand volgt het moment van het verzoek, niet de builddatum.
 export const dynamic = "force-dynamic";
@@ -28,10 +35,14 @@ const EXPECT = ["pick", "confirm", "meet"] as const;
 // Eigen boekingsflow (geen Calendly/iframe): kalender + slots + formulier in de widget,
 // mails via /api/booking. De "wat je kunt verwachten"-kaarten en het fallback-blok
 // benadrukken dat de bevestiging direct komt en niemand hoeft te wachten.
-export default async function BookACall({ params }: Props) {
+export default async function BookACall({ params, searchParams }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("BookCallPage");
+  const forAudit = (await searchParams).for === "audit";
+  const auditPanelTitle = forAudit
+    ? (await getTranslations("AuditLanding.booking"))("panelTitle")
+    : undefined;
 
   return (
     <CenterLayout>
@@ -50,7 +61,12 @@ export default async function BookACall({ params }: Props) {
       </section>
 
       <section id="book" className="scroll-mt-28">
-        <BookingWidget duration={booking.slotMinutes} initialNow={new Date().toISOString()} />
+        <BookingWidget
+          duration={booking.slotMinutes}
+          initialNow={new Date().toISOString()}
+          source={forAudit ? AUDIT_SOURCE : undefined}
+          title={auditPanelTitle}
+        />
       </section>
 
       <section className="my-16 md:my-20">

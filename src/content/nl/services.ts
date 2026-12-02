@@ -1,8 +1,8 @@
-import type { ServiceCopy, ServiceId } from "../types";
+import type { ServicesCopy } from "../types";
 
 // Nederlandse copy. Productnamen (Revenue Leak Audit, Stack Rebuild, Performance Layer,
 // Agentic Readiness) blijven bewust Engels: het zijn merknamen, geen beschrijvingen.
-export const servicesCopy: Record<ServiceId, ServiceCopy> = {
+export const servicesCopy: ServicesCopy = {
   "revenue-leak-audit": {
     name: "Revenue Leak Audit",
     seoTitle: "Shopify audit: zie waar je webshop omzet lekt",
@@ -238,6 +238,18 @@ export const servicesCopy: Record<ServiceId, ServiceCopy> = {
         answer: "Neem contact op voor de actuele voorwaarden. Dat bespreken we per situatie.",
       },
     ],
+  },
+  // Nieuwe dienst naast de Performance Layer. Hier staat alleen het registerdeel; de paginacopy
+  // staat in src/content/{en,nl}/service-pages/predictive-layer.ts.
+  "predictive-layer": {
+    name: "Predictive Layer",
+    seoTitle: "Predictive analytics voor Shopify: herhaalaankopen, churn en voorraad",
+    seoDescription:
+      "Voorspellingen op basis van je eigen Shopify-orders en klantdata: wie opnieuw koopt, wie dreigt af te haken, wat hierna verkoopt en wat je moet bijbestellen. Elke maand opnieuw getraind.",
+    shortName: "Predictive Layer",
+    oneLiner:
+      "Voorspellingen op je eigen klant- en orderdata: wie opnieuw koopt, wie afhaakt, wat hierna verkoopt. Elke maand opnieuw getraind.",
+    navDescription: "Voorspel herhaalaankopen, churn en vraag op basis van je eigen orderdata.",
   },
   "agentic-readiness": {
     name: "Agentic Readiness",

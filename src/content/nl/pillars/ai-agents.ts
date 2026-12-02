@@ -27,7 +27,7 @@ export const aiAgentsCopy: PillarCopy = {
   ],
   notForWho: [
     "Je wilt je team vervangen. Een agent neemt werk over, geen mensen",
-    "Je proces gaat nooit twee keer hetzelfde. Dan is er geen vast patroon om te volgen",
+    "Je proces verloopt nooit twee keer hetzelfde. Dan is er geen vast patroon om te volgen",
     "Je wilt alles in één keer automatiseren. We beginnen met één proces",
   ],
   agents: [
@@ -51,10 +51,10 @@ export const aiAgentsCopy: PillarCopy = {
     },
     {
       title: "Productdata-agent",
-      body: "Vult productdata aan en controleert die: teksten, kenmerken en feeds. Zo blijft je catalogus bij, en leesbaar voor agents die namens kopers zoeken.",
+      body: "Vult productdata aan en controleert die: teksten, kenmerken en feeds. Zo blijft je catalogus actueel, en leesbaar voor agents die namens kopers zoeken.",
       items: [
         "Werkt met je productdata in Shopify en je feeds",
-        "Vult ontbrekende kenmerken aan en vindt tegenstrijdige data",
+        "Vult ontbrekende kenmerken aan en spoort tegenstrijdige data op",
         "Je keurt goed voordat iets live gaat",
       ],
     },
@@ -81,12 +81,12 @@ export const aiAgentsCopy: PillarCopy = {
     },
     {
       title: "Draaien en beheren",
-      body: "De agent draait mee in het dagelijkse werk. We verbeteren hem met wat je team terugziet, en wat hij zelfstandig mag, bepaal jij. Daarna heb je een agent die bijblijft, met duidelijke afspraken over wat hij zelf doet.",
+      body: "De agent draait mee in het dagelijkse werk. We verbeteren hem met wat je team tegenkomt, en wat hij zelfstandig mag, bepaal jij. Daarna heb je een agent die bijblijft, met duidelijke afspraken over wat hij zelf doet.",
       imageAlt: "De agent draait mee in het dagelijkse werk en wordt beheerd",
     },
     {
       title: "Uitbreiden",
-      body: "Staat het eerste proces, dan kiezen we het volgende: een tweede mailbox, of een andere agent. Daarna weet je welk werk als volgende aan de beurt is, en bouw je verder op wat al draait.",
+      body: "Loopt het eerste proces, dan kiezen we het volgende: een tweede mailbox, of een andere agent. Daarna weet je welk werk als volgende aan de beurt is, en bouw je verder op wat al draait.",
       imageAlt: "Uitbreiden naar het volgende proces of een volgende agent",
     },
   ],
@@ -145,7 +145,7 @@ export const aiAgentsCopy: PillarCopy = {
       eyebrow: "Startpunt",
       heading: "Begin met de Agentic Readiness Scan.",
       body: "Je ziet welke processen bij jou geschikt zijn voor een agent, en met welk proces je het beste begint.",
-      primaryLabel: "Plan een kennismaking",
+      primaryLabel: "Plan een gesprek",
       secondaryLabel: "Terug naar Agentic Readiness",
     },
   },

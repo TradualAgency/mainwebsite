@@ -1,22 +1,23 @@
 import type { Metadata } from "next";
-import { ServiceHero } from "@/components/marketing/service-hero";
-import { FeatureGrid } from "@/components/marketing/feature-grid";
-import { QualifierColumns } from "@/components/marketing/qualifier-columns";
-import { ChecklistSection } from "@/components/marketing/checklist-section";
-import { CtaButton } from "@/components/marketing/cta-button";
-import { ProcessTimeline } from "@/components/marketing/process-timeline";
-import { FaqSection } from "@/components/marketing/faq-section";
-import { CtaBand } from "@/components/marketing/cta-band";
-import { getPillars, getServiceById } from "@/content";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { staticAlternates } from "@/lib/seo";
+import { getServiceSummary } from "@/content";
+import { getAgenticReadinessPage } from "@/content/service-pages/agentic-readiness";
+import { PageHero } from "@/components/v3/page-hero";
+import { TwoCellSplit } from "@/components/v3/two-cell-split";
+import { QualifierCells } from "@/components/v3/qualifier-cells";
+import { StepCells } from "@/components/v3/step-cells";
+import { FaqAccordion } from "@/components/v3/faq-accordion";
+import { CtaBand } from "@/components/v3/cta-band";
+import { AgenticReadinessIllustration } from "@/containers/services/agentic-readiness/illustration";
+import { AgenticReadinessScanBand } from "@/containers/services/agentic-readiness/scan-band";
 
 type Props = { params: Promise<{ locale: Locale }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const service = getServiceById(locale, "agentic-readiness");
+  const service = getServiceSummary(locale, "agentic-readiness");
   return {
     title: service.seoTitle ?? service.name,
     description: service.seoDescription ?? service.oneLiner,
@@ -24,59 +25,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-// Overzicht van Agentic Readiness: één dienst met twee pijlers, elk met een eigen subpagina
-// (src/app/(site)/[locale]/services/agentic-readiness/<pijler>/page.tsx).
+// Agentic Readiness in v3 (Figma "Service — Agentic Readiness" 41:1348): hero met het hub-diagram,
+// de twee kanten (elke cel linkt naar zijn pijlerpagina), de scanband (#scan), voor wie, werkwijze,
+// FAQ en slot-CTA. Geen "What you get"-band op deze pagina. Banden wisselen donker/licht zoals in
+// het ontwerp.
 export default async function AgenticReadinessPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const service = getServiceById(locale, "agentic-readiness");
-  const pillars = getPillars(locale, "agentic-readiness");
-  const t = await getTranslations("ServiceDetail.agentic-readiness");
-  const shared = await getTranslations("ServiceDetail.shared");
-  const scan = service.entryOffer;
+  const page = getAgenticReadinessPage(locale);
 
   return (
-    <main>
-      <ServiceHero service={service} />
-
-      <FeatureGrid
-        eyebrow={t("pillars.eyebrow")}
-        title={t("pillars.title")}
-        columns={2}
-        tone="muted"
-        items={pillars.map((pillar) => ({
-          ...pillar.card,
-          icon: pillar.icon,
-          href: pillar.slug,
-          linkLabel: t("pillars.link", { name: pillar.name }),
-        }))}
-      />
-
-      <QualifierColumns
-        eyebrow={t("qualifier.eyebrow")}
-        title={t("qualifier.title")}
-        forWho={service.forWho}
-        tone="light"
-      />
-
-      {scan && (
-        <ChecklistSection eyebrow={t("scan.eyebrow")} title={scan.name} intro={scan.intro} items={scan.items} tone="muted">
-          <CtaButton href="/book-a-call" variant="dark">
-            {shared("bookIntroCall")}
-          </CtaButton>
-        </ChecklistSection>
-      )}
-
-      <ProcessTimeline eyebrow={t("process.eyebrow")} title={t("process.title")} steps={service.process} tone="light" />
-      <FaqSection eyebrow={shared("questionsEyebrow")} title={shared("questionsTitle")} items={service.faq} tone="muted" />
-
-      <CtaBand
-        eyebrow={t("cta.eyebrow")}
-        heading={t("cta.heading")}
-        body={t("cta.body")}
-        primary={{ label: shared("bookIntroCall"), href: "/book-a-call" }}
-        secondary={{ label: t("cta.secondary"), href: "/services/revenue-leak-audit" }}
-      />
-    </main>
+    <div className="hc-root">
+      <PageHero content={page.hero} illustration={<AgenticReadinessIllustration content={page.illustration} />} />
+      <TwoCellSplit content={page.twoCell} tone="light" />
+      <AgenticReadinessScanBand content={page.scan} />
+      <QualifierCells content={page.qualifier} tone="light" />
+      <StepCells content={page.steps} tone="dark" />
+      <FaqAccordion content={page.faq} tone="light" />
+      <CtaBand content={page.cta} />
+    </div>
   );
 }

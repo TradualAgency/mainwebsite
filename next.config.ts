@@ -27,6 +27,9 @@ const nextConfig: NextConfig = {
       // Typfout in de oude case-slug (cioabella → ciaobella), in beide talen.
       { source: '/our-work/cioabella-fashion', destination: '/our-work/ciaobella-fashion', permanent: true },
       { source: '/nl/our-work/cioabella-fashion', destination: '/nl/our-work/ciaobella-fashion', permanent: true },
+      // Het homepage-concept is sinds december 2026 de echte homepage.
+      { source: '/home-concept', destination: '/', permanent: true },
+      { source: '/nl/home-concept', destination: '/nl', permanent: true },
     ];
   },
 };

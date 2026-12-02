@@ -1,20 +1,22 @@
 import type { Metadata } from "next";
-import { ServiceHero } from "@/components/marketing/service-hero";
-import { QualifierColumns } from "@/components/marketing/qualifier-columns";
-import { ChecklistSection } from "@/components/marketing/checklist-section";
-import { ProcessTimeline } from "@/components/marketing/process-timeline";
-import { FaqSection } from "@/components/marketing/faq-section";
-import { CtaBand } from "@/components/marketing/cta-band";
-import { getServiceById } from "@/content";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { staticAlternates } from "@/lib/seo";
+import { getServiceSummary } from "@/content";
+import { getPerformanceLayerPage } from "@/content/service-pages/performance-layer";
+import { PageHero } from "@/components/v3/page-hero";
+import { ChecklistSplit } from "@/components/v3/checklist-split";
+import { QualifierCells } from "@/components/v3/qualifier-cells";
+import { StepCells } from "@/components/v3/step-cells";
+import { FaqAccordion } from "@/components/v3/faq-accordion";
+import { CtaBand } from "@/components/v3/cta-band";
+import { PerformanceLayerIllustration } from "@/containers/services/performance-layer/illustration";
 
 type Props = { params: Promise<{ locale: Locale }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const service = getServiceById(locale, "performance-layer");
+  const service = getServiceSummary(locale, "performance-layer");
   return {
     title: service.seoTitle ?? service.name,
     description: service.seoDescription ?? service.oneLiner,
@@ -22,42 +24,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+// Performance Layer in v3 (Figma "Service — Performance Layer" 41:1170): de vaste subpagina-opbouw
+// met de maandelijkse lus in de hero. "Who it's for" is hier één kolom (geen notForYou).
 export default async function PerformanceLayerPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const service = getServiceById(locale, "performance-layer");
-  const t = await getTranslations("ServiceDetail.performance-layer");
-  const shared = await getTranslations("ServiceDetail.shared");
+  const page = getPerformanceLayerPage(locale);
 
   return (
-    <main>
-      <ServiceHero service={service} />
-
-      <QualifierColumns
-        eyebrow={t("qualifier.eyebrow")}
-        title={t("qualifier.title")}
-        forWho={service.forWho}
-        tone="muted"
-      />
-
-      <ChecklistSection
-        eyebrow={t("checklist.eyebrow")}
-        title={t("checklist.title")}
-        items={service.deliverables}
-        tone="light"
-        columns={1}
-      />
-
-      <ProcessTimeline eyebrow={t("process.eyebrow")} title={t("process.title")} steps={service.process} tone="muted" />
-      <FaqSection eyebrow={shared("questionsEyebrow")} title={shared("questionsTitle")} items={service.faq} tone="light" />
-
-      <CtaBand
-        eyebrow={shared("nextStepEyebrow")}
-        heading={t("cta.heading")}
-        body={service.afterThisLabel}
-        primary={{ label: shared("bookIntroCall"), href: "/book-a-call" }}
-        secondary={{ label: t("cta.secondary"), href: service.afterThisHref }}
-      />
-    </main>
+    <div className="hc-root">
+      <PageHero content={page.hero} illustration={<PerformanceLayerIllustration content={page.illustration} />} />
+      {page.whatYouGet && <ChecklistSplit content={page.whatYouGet} tone="light" />}
+      <QualifierCells content={page.qualifier} tone="light" />
+      <StepCells content={page.steps} tone="dark" />
+      <FaqAccordion content={page.faq} tone="light" />
+      <CtaBand content={page.cta} />
+    </div>
   );
 }

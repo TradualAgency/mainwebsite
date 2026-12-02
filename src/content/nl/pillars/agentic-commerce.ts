@@ -17,8 +17,8 @@ export const agenticCommerceCopy: PillarCopy = {
   },
   forWho: [
     "Je merkt dat AI-antwoorden je concurrenten noemen en jou niet",
-    "Je productdata is nooit gebouwd met machines als lezer",
-    "Je wilt niet achteraan staan als deze kanalen volwassen worden",
+    "Je productdata is nooit opgezet met machines als lezer",
+    "Je wilt niet achteraan aansluiten als deze kanalen volwassen worden",
   ],
   deliverables: [
     "Beoordeling van kwaliteit en volledigheid van productdata",
@@ -46,7 +46,7 @@ export const agenticCommerceCopy: PillarCopy = {
     },
     {
       title: "Implementeren",
-      body: "Los van de analyse: we bouwen de aanpassingen die je vindbaar en transactioneel gereed maken, als je wilt eerst voor één collectie. Daarna staat je data er zo dat een agent hem kan lezen, begrijpen en vergelijken.",
+      body: "Los van de analyse: we bouwen de aanpassingen die je vindbaar en transactioneel gereed maken, als je wilt eerst voor één collectie. Daarna staat je data er zo bij dat een agent ze kan lezen, begrijpen en vergelijken.",
       imageAlt: "Aanpassingen implementeren voor agentic readiness",
     },
   ],
@@ -59,7 +59,7 @@ export const agenticCommerceCopy: PillarCopy = {
     {
       question: "Over welke AI-assistenten gaat dit?",
       answer:
-        "Over AI-assistenten waarin mensen producten zoeken en vergelijken, zoals ChatGPT, Google Gemini, Microsoft Copilot en Perplexity, en over de shopping-agents die daarop voortbouwen. Ze halen productinformatie onder meer uit productfeeds en uit wat openbaar op je site staat. Daarom werken we aan je data, niet aan één kanaal.",
+        "Over AI-assistenten waarin mensen producten zoeken en vergelijken, zoals ChatGPT, Google Gemini, Microsoft Copilot en Perplexity, en over de shopping-agents die daarop gebouwd zijn. Ze halen productinformatie onder meer uit productfeeds en uit wat openbaar op je site staat. Daarom werken we aan je data, niet aan één kanaal.",
     },
     {
       question: "Hoe verschilt dit van SEO?",
@@ -79,7 +79,7 @@ export const agenticCommerceCopy: PillarCopy = {
     {
       question: "Hoe klein kunnen we beginnen?",
       answer:
-        "Met één collectie. We maken die eerst goed leesbaar voor agents en kijken wat het oplevert, voordat we de rest van je catalogus oppakken.",
+        "Met één collectie. We maken die eerst volledig leesbaar voor agents en kijken wat het oplevert, voordat we de rest van je catalogus oppakken.",
     },
     {
       question: "Is dit niet te vroeg?",
@@ -104,8 +104,8 @@ export const agenticCommerceCopy: PillarCopy = {
     cta: {
       eyebrow: "Startpunt",
       heading: "Begin met de Agentic Readiness Scan.",
-      body: "Je ziet waar agents je nu wel en niet vinden, wat AI-assistenten over je merk en categorie antwoorden, en wat je als eerste oplost.",
-      primaryLabel: "Plan een kennismaking",
+      body: "Je ziet waar agents je nu wel en niet vinden, wat AI-assistenten over je merk en categorie zeggen, en wat je als eerste oplost.",
+      primaryLabel: "Plan een gesprek",
       secondaryLabel: "Terug naar Agentic Readiness",
     },
   },

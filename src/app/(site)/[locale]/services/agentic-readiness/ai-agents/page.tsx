@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import { ServiceHero } from "@/components/marketing/service-hero";
-import { FeatureGrid } from "@/components/marketing/feature-grid";
-import { QualifierColumns } from "@/components/marketing/qualifier-columns";
-import { ProcessTimeline } from "@/components/marketing/process-timeline";
-import { FaqSection } from "@/components/marketing/faq-section";
-import { CtaBand } from "@/components/marketing/cta-band";
-import { getPillarById, getServiceById } from "@/content";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { staticAlternates } from "@/lib/seo";
+import { getPillarById } from "@/content";
+import { getAiAgentsPage } from "@/content/service-pages/ai-agents";
+import { PageHero } from "@/components/v3/page-hero";
+import { QualifierCells } from "@/components/v3/qualifier-cells";
+import { StepCells } from "@/components/v3/step-cells";
+import { FaqAccordion } from "@/components/v3/faq-accordion";
+import { CtaBand } from "@/components/v3/cta-band";
+import { CardCells } from "@/containers/services/ai-agents/card-cells";
 
 type Props = { params: Promise<{ locale: Locale }> };
 
@@ -22,80 +23,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-// Pijler 2 van Agentic Readiness: AI-agents die werk van het team overnemen. Alle copy,
-// ook de sectiekoppen, staat in src/content/{nl,en}/pillars/ai-agents.ts.
+// Pijler 2 van Agentic Readiness (AI-agents die werk van het team overnemen) in v3. Geen eigen
+// Figma-frame: de subpagina-opbouw van de servicepagina's, met de vier agents als kaartenraster.
+// Banden wisselen zoals in het ontwerp: donkere hero, lichte inhoud, donkere werkwijze, lichte
+// FAQ en doorlinks, donkere slot-CTA. Alle copy: src/content/service-pages/ai-agents.ts.
 export default async function AiAgentsPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const pillar = getPillarById(locale, "ai-agents");
-  const sibling = getPillarById(locale, "agentic-commerce");
-  const parent = getServiceById(locale, pillar.parent);
-  const t = await getTranslations("ServiceDetail.agentic-readiness");
-  const { sections } = pillar;
-  const backToParent = { label: sections.cta.secondaryLabel, href: pillar.parentSlug };
+  const page = getAiAgentsPage(locale);
 
   return (
-    <main>
-      <ServiceHero service={pillar} secondary={backToParent} />
-
-      {pillar.agents && sections.agents && (
-        <FeatureGrid
-          eyebrow={sections.agents.eyebrow}
-          title={sections.agents.title}
-          intro={sections.agents.intro}
-          columns={4}
-          tone="muted"
-          items={pillar.agents}
-        />
-      )}
-
-      <QualifierColumns
-        eyebrow={sections.qualifier.eyebrow}
-        title={sections.qualifier.title}
-        forWho={pillar.forWho}
-        notForWho={pillar.notForWho}
-        tone="light"
-      />
-
-      <ProcessTimeline
-        eyebrow={sections.process.eyebrow}
-        title={sections.process.title}
-        steps={pillar.process}
-        tone="muted"
-      />
-
-      <FaqSection eyebrow={sections.faq.eyebrow} title={sections.faq.title} items={pillar.faq} tone="light" />
-
-      <FeatureGrid
-        eyebrow={sections.related.eyebrow}
-        title={sections.related.title}
-        intro={sections.related.intro}
-        columns={2}
-        tone="muted"
-        items={[
-          {
-            ...sibling.card,
-            icon: sibling.icon,
-            href: sibling.slug,
-            linkLabel: t("pillars.link", { name: sibling.name }),
-          },
-          {
-            title: parent.name,
-            body: parent.oneLiner,
-            icon: parent.icon,
-            href: parent.slug,
-            linkLabel: t("pillars.link", { name: parent.name }),
-          },
-        ]}
-      />
-
-      <CtaBand
-        eyebrow={sections.cta.eyebrow}
-        heading={sections.cta.heading}
-        body={sections.cta.body}
-        primary={{ label: sections.cta.primaryLabel, href: "/book-a-call" }}
-        secondary={backToParent}
-      />
-    </main>
+    <div className="hc-root">
+      <PageHero content={page.hero} />
+      {page.agents && <CardCells content={page.agents} layout="four" tone="light" />}
+      <QualifierCells content={page.qualifier} tone="light" />
+      <StepCells content={page.steps} tone="dark" />
+      <FaqAccordion content={page.faq} tone="light" />
+      <CardCells content={page.related} layout="two" tone="light" />
+      <CtaBand content={page.cta} />
+    </div>
   );
 }

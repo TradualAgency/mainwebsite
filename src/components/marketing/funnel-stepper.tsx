@@ -8,7 +8,7 @@ interface FunnelStepperProps {
   tone?: "light" | "dark";
 }
 
-// Audit -> Rebuild -> Performance Layer -> Agentic Readiness, als één ladder.
+// Audit -> Rebuild -> Performance Layer -> Predictive Layer -> Agentic Readiness, als één ladder.
 // Gebruikt op /services zodat de volgorde van de funnel overal hetzelfde oogt.
 export async function FunnelStepper({ current, tone = "dark" }: FunnelStepperProps) {
   const services = getServices(await getLocale());

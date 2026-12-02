@@ -32,34 +32,8 @@
       "button": "Request your Revenue Leak Report"
     }
   },
-  "OurWorkPage": {
-    "metadata": {
-      "title": "Our Work",
-      "description": "What happens when the foundation is right: engagements where we uncovered a Revenue Leak and closed it."
-    },
-    "hero": {
-      "title": "What happens when the foundation is right.",
-      "intro": "Engagements where we uncovered where revenue was leaking, and restored the technical foundation."
-    }
-  },
   "CaseDetail": {
-    "notFound": "Case not found",
-    "resultEyebrow": "The result",
-    "cta": {
-      "eyebrow": "Next step",
-      "heading": "Do you know where your revenue leaks?",
-      "body": "The Revenue Leak Audit measures all five layers on your store and translates every finding into an amount per month and per year.",
-      "primary": "Request a Revenue Leak Audit",
-      "secondary": "View all work"
-    },
-    "metrics": {
-      "heading": "By the numbers",
-      "metric": "Metric",
-      "before": "Before",
-      "after": "After",
-      "change": "Change",
-      "description": "Explanation"
-    }
+    "notFound": "Case not found"
   },
   "LandingPage": {
     "notFound": "Page not found",
@@ -73,23 +47,6 @@
     "postCard": {
       "readMore": "Read the article"
     },
-    "caseHero": {
-      "eyebrow": "Case",
-      "client": "Client",
-      "industry": "Industry",
-      "services": "Services",
-      "year": "Year",
-      "live": "Live",
-      "visitSite": "Visit site"
-    },
-    "relatedCases": {
-      "eyebrow": "More work",
-      "title": "Other cases",
-      "backToAll": "← Back to all work"
-    },
-    "projectGrid": {
-      "viewAll": "View all work"
-    },
     "projectCard": {
       "readMore": "Read more",
       "readCase": "Read the case"
@@ -97,10 +54,6 @@
     "steps": {
       "eyebrow": "Chapter three",
       "title": "How we work together"
-    },
-    "faq": {
-      "eyebrow": "Questions",
-      "title": "Frequently asked questions"
     },
     "usp": {
       "eyebrow": "Chapter four",

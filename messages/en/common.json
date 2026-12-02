@@ -23,7 +23,8 @@
   "Chrome": {
     "header": {
       "menu": "Menu",
-      "contact": "Contact"
+      "closeMenu": "Close menu",
+      "mainNav": "Main"
     },
     "footer": {
       "services": "Services",
@@ -32,10 +33,8 @@
       "contact": "Contact",
       "bookCall": "Book an intro call",
       "sendMessage": "Send a message",
-      "rights": "© {year} {name}. All rights reserved."
-    },
-    "megaMenu": {
-      "learnMore": "Learn more"
+      "rights": "© {year} {name}. All rights reserved.",
+      "tagline": "The E-commerce Performance Company. Small team, senior hands on the work."
     }
   }
 }

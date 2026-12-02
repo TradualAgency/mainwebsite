@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
-import { ServiceHero } from "@/components/marketing/service-hero";
-import { QualifierColumns } from "@/components/marketing/qualifier-columns";
-import { ChecklistSection } from "@/components/marketing/checklist-section";
-import { ProcessTimeline } from "@/components/marketing/process-timeline";
-import { FaqSection } from "@/components/marketing/faq-section";
-import { FeatureGrid } from "@/components/marketing/feature-grid";
-import { CtaBand } from "@/components/marketing/cta-band";
-import { getPillarById, getPillars, getServiceById } from "@/content";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { staticAlternates } from "@/lib/seo";
+import { getPillarById } from "@/content";
+import { getAgenticCommercePage } from "@/content/service-pages/agentic-commerce";
+import { PageHero } from "@/components/v3/page-hero";
+import { QualifierCells } from "@/components/v3/qualifier-cells";
+import { ChecklistSplit } from "@/components/v3/checklist-split";
+import { StepCells } from "@/components/v3/step-cells";
+import { FaqAccordion } from "@/components/v3/faq-accordion";
+import { CtaBand } from "@/components/v3/cta-band";
+import { RelatedCells } from "@/containers/services/agentic-commerce/related-cells";
 
 type Props = { params: Promise<{ locale: Locale }> };
 
@@ -23,80 +24,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-// Pijler 1 van Agentic Readiness: gevonden, begrepen en gekocht worden door AI-agents.
-// Alle teksten komen uit src/content/{nl,en}/pillars/agentic-commerce.ts.
+// Pijler 1 van Agentic Readiness in v3: gevonden, begrepen en gekocht worden door AI-agents. Geen
+// eigen Figma-frame: de subpagina-opbouw van de servicepagina's, met de hero zonder illustratie.
+// Banden: donkere hero, lichte inhoud, donkere werkwijze, lichte FAQ en doorlinks, donkere CTA.
 export default async function AgenticCommercePage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const pillar = getPillarById(locale, "agentic-commerce");
-  const service = getServiceById(locale, pillar.parent);
-  const siblings = getPillars(locale, pillar.parent).filter((p) => p.id !== pillar.id);
-  // Linklabel "Bekijk {name}" delen we met de pijlerkaarten op het overzicht.
-  const t = await getTranslations("ServiceDetail.agentic-readiness");
-  const { sections } = pillar;
-  const back = { label: sections.cta.secondaryLabel, href: pillar.parentSlug };
+  const page = getAgenticCommercePage(locale);
 
   return (
-    <main>
-      <ServiceHero service={pillar} secondary={back} />
-
-      <QualifierColumns
-        eyebrow={sections.qualifier.eyebrow}
-        title={sections.qualifier.title}
-        forWho={pillar.forWho}
-        notForWho={pillar.notForWho}
-        tone="muted"
-      />
-
-      {pillar.deliverables && sections.deliverables && (
-        <ChecklistSection
-          eyebrow={sections.deliverables.eyebrow}
-          title={sections.deliverables.title}
-          intro={sections.deliverables.intro}
-          items={pillar.deliverables}
-          tone="light"
-        />
-      )}
-
-      <ProcessTimeline
-        eyebrow={sections.process.eyebrow}
-        title={sections.process.title}
-        steps={pillar.process}
-        tone="muted"
-      />
-
-      <FaqSection eyebrow={sections.faq.eyebrow} title={sections.faq.title} items={pillar.faq} tone="light" />
-
-      <FeatureGrid
-        eyebrow={sections.related.eyebrow}
-        title={sections.related.title}
-        intro={sections.related.intro}
-        columns={2}
-        tone="muted"
-        items={[
-          ...siblings.map((sibling) => ({
-            ...sibling.card,
-            icon: sibling.icon,
-            href: sibling.slug,
-            linkLabel: t("pillars.link", { name: sibling.name }),
-          })),
-          {
-            title: service.name,
-            body: service.navDescription,
-            icon: service.icon,
-            href: service.slug,
-            linkLabel: back.label,
-          },
-        ]}
-      />
-
-      <CtaBand
-        eyebrow={sections.cta.eyebrow}
-        heading={sections.cta.heading}
-        body={sections.cta.body}
-        primary={{ label: sections.cta.primaryLabel, href: "/book-a-call" }}
-        secondary={back}
-      />
-    </main>
+    <div className="hc-root">
+      <PageHero content={page.hero} />
+      <QualifierCells content={page.qualifier} tone="light" />
+      {page.whatWeAssess && <ChecklistSplit content={page.whatWeAssess} tone="light" />}
+      <StepCells content={page.steps} tone="dark" />
+      <FaqAccordion content={page.faq} tone="light" />
+      <RelatedCells content={page.related} tone="light" />
+      <CtaBand content={page.cta} />
+    </div>
   );
 }

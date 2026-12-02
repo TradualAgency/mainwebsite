@@ -1,6 +1,6 @@
-import type { ServiceCopy, ServiceId } from "../types";
+import type { ServicesCopy } from "../types";
 
-export const servicesCopy: Record<ServiceId, ServiceCopy> = {
+export const servicesCopy: ServicesCopy = {
   "revenue-leak-audit": {
     name: "Revenue Leak Audit",
     seoTitle: "Shopify Store Audit: Find Your Revenue Leak",
@@ -236,6 +236,18 @@ export const servicesCopy: Record<ServiceId, ServiceCopy> = {
         answer: "Get in touch for current terms. We discuss this per situation.",
       },
     ],
+  },
+  // New service alongside the Performance Layer. Only the register entry lives here; the page
+  // copy is in src/content/{en,nl}/service-pages/predictive-layer.ts. One-liner from Figma 72:1109.
+  "predictive-layer": {
+    name: "Predictive Layer",
+    seoTitle: "Shopify Predictive Analytics: Repurchase, Churn & Demand",
+    seoDescription:
+      "Predictions trained on your own Shopify orders and customer data: who buys again, who is about to drop off, what sells next and what to reorder. Retrained every month.",
+    shortName: "Predictive Layer",
+    oneLiner:
+      "Predictions on your own customer and order data: who buys again, who drops off, what sells next. Retrained every month.",
+    navDescription: "Predict repurchase, churn and demand from your own order data.",
   },
   "agentic-readiness": {
     name: "Agentic Readiness",

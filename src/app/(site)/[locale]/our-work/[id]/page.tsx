@@ -1,20 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { redirect } from "@/i18n/navigation";
-import { PortableText } from "@portabletext/react";
-import { CaseHero } from "@/components/our-work/case-hero";
-import { CaseQuote } from "@/components/our-work/case-quote";
-import { CaseGallery } from "@/components/our-work/case-gallery";
-import { CaseChapters } from "@/components/our-work/case-chapters";
-import { CaseMetrics } from "@/components/our-work/case-metrics";
-import { CaseShowcase } from "@/components/our-work/case-showcase";
-import { CaseClosing } from "@/components/our-work/case-closing";
-import { RelatedCases } from "@/components/our-work/related-cases";
-import { Section } from "@/components/marketing/section";
-import { ProseReveal } from "@/components/marketing/prose-reveal";
-import { StatBand } from "@/components/marketing/stat-band";
-import { CtaBand } from "@/components/marketing/cta-band";
-import { portableTextComponents } from "@/components/portable-text-components";
+import { CaseHero } from "@/containers/our-work/case-hero";
+import { CaseResults } from "@/containers/our-work/case-results";
+import { CaseChapters } from "@/containers/our-work/case-chapters";
+import { CaseShowcase } from "@/containers/our-work/case-showcase";
+import { BeforeAfter } from "@/containers/our-work/before-after";
+import { CaseGallery } from "@/containers/our-work/case-gallery";
+import { OtherCases } from "@/containers/our-work/other-cases";
+import { QuoteBand } from "@/components/v3/quote-band";
+import { CtaBand } from "@/components/v3/cta-band";
+import { getCasePageCopy } from "@/content/work-pages/case";
+import { chaptersFromProject, toCaseCard, validResults } from "@/lib/case-view";
 import { getProjectBySlug, getProjectSlugs, getRelatedProjects, getTranslatedProjectSlug } from "@/sanity/lib/getProjects";
 import { urlFor } from "@/sanity/lib/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -80,66 +77,25 @@ export default async function ProjectPage({ params }: { params: Params }) {
     notFound();
   }
 
-  const related = await getRelatedProjects(id, locale);
-  const t = await getTranslations("CaseDetail");
+  const related = await getRelatedProjects(id, locale, 2);
+  const copy = getCasePageCopy(locale);
 
-  // De twee stub-projecten in Sanity hebben alleen een foto en een description. Elke
-  // sectie hieronder rendert daarom alleen als zijn data bestaat, zodat zo'n pagina
-  // kort is in plaats van leeg.
-  const results = project.results ?? [];
-  const gallery = project.gallery ?? [];
-  const quote = project.quote?.text;
-  const sections = (project.sections ?? []).filter((s) => s.heading);
-  const metrics = project.metrics ?? [];
+  // Casepagina in v3 (Figma "Case — Plumelle" 75:1281, voor/na-module 80:884). Elke band rendert
+  // alleen als zijn data bestaat (de component geeft anders null), zodat een dunne case zoals
+  // Easseli kort en compleet is in plaats van met lege banden. De layout rendert al een <main>.
+  const quote = project.quote?.text?.trim();
 
   return (
-    <main>
-      <CaseHero project={project} />
-      {/* De hero loopt onder de header door, dus houdt de header zijn tekst wit tot deze
-          sentinel hem voorbij scrolt. Zelfde afspraak als op de homepage. */}
-      <div id="header-dark-zone-end" />
-
-      {sections.length > 0 ? (
-        <CaseChapters
-          chapters={sections.map((section) => ({
-            key: section._key,
-            heading: section.heading,
-            body: section.body ? <PortableText value={section.body} components={portableTextComponents} /> : undefined,
-          }))}
-        />
-      ) : project.content && (
-        <Section tone="light" innerClassName="max-w-3xl">
-          <ProseReveal>
-            <PortableText value={project.content} components={portableTextComponents} />
-          </ProseReveal>
-        </Section>
-      )}
-
-      {project.showcase && <CaseShowcase showcase={project.showcase} fallbackAlt={project.title} />}
-
-      {metrics.length > 0 && <CaseMetrics metrics={metrics} note={project.metricsNote} />}
-
-      {project.resultClosing && <CaseClosing text={project.resultClosing} />}
-
-      {results.length > 0 && <StatBand eyebrow={t("resultEyebrow")} stats={results} tone="dark" />}
-
-      {quote && <CaseQuote text={quote} attribution={project.quote?.attribution} />}
-
-      {gallery.length > 0 && (
-        <Section tone="light">
-          <CaseGallery images={gallery} fallbackAlt={project.title} />
-        </Section>
-      )}
-
-      {related.length > 0 && <RelatedCases projects={related} />}
-
-      <CtaBand
-        eyebrow={t("cta.eyebrow")}
-        heading={t("cta.heading")}
-        body={t("cta.body")}
-        primary={{ label: t("cta.primary"), href: "/services/revenue-leak-audit" }}
-        secondary={{ label: t("cta.secondary"), href: "/our-work" }}
-      />
-    </main>
+    <div className="hc-root">
+      <CaseHero project={project} labels={copy.hero} />
+      <CaseResults figures={validResults(project, locale)} note={project.resultsNote} labels={copy.results} />
+      <CaseChapters chapters={chaptersFromProject(project)} closing={project.resultClosing} />
+      <CaseShowcase showcase={project.showcase} fallbackAlt={project.title} labels={copy.showcase} />
+      <BeforeAfter metrics={project.metrics ?? []} note={project.metricsNote} labels={copy.beforeAfter} />
+      {quote && <QuoteBand label={copy.quote.label} text={quote} attribution={project.quote?.attribution} />}
+      <CaseGallery images={project.gallery ?? []} fallbackAlt={project.client || project.title} />
+      <OtherCases cases={related.map((p) => toCaseCard(p, locale))} labels={copy.otherCases} />
+      <CtaBand content={copy.cta} />
+    </div>
   );
 }

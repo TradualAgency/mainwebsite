@@ -1,12 +1,14 @@
 import "@/app/globals.css";
+import "@/styles/v3.css";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
 import { fontVariables } from "@/lib/fonts";
+import { v3FontVariables } from "@/lib/fonts-v3";
 import { siteMetadata } from "@/lib/seo";
 import { GoogleTagManager } from "@next/third-parties/google";
 import { GTM_ID } from "@/lib/analytics";
@@ -40,14 +42,14 @@ export default async function LocaleLayout({ children, params }: Props) {
     <html lang={locale}>
       <GoogleTagManager gtmId={GTM_ID} />
       <body
-        className={`${fontVariables} antialiased`}
+        className={`${fontVariables} ${v3FontVariables} antialiased`}
       >
       <NextIntlClientProvider>
-        <Header />
-        <main className="min-h-screen pt-24">
+        <SiteHeader />
+        <main className="min-h-screen">
           {children}
         </main>
-        <Footer />
+        <SiteFooter />
       </NextIntlClientProvider>
       </body>
     </html>

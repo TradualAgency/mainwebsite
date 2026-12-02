@@ -23,19 +23,18 @@
   "Chrome": {
     "header": {
       "menu": "Menu",
-      "contact": "Contact"
+      "closeMenu": "Menu sluiten",
+      "mainNav": "Hoofdmenu"
     },
     "footer": {
       "services": "Diensten",
       "industries": "Sectoren",
       "company": "Bedrijf",
       "contact": "Contact",
-      "bookCall": "Plan een kennismaking",
+      "bookCall": "Plan een gesprek",
       "sendMessage": "Stuur een bericht",
-      "rights": "© {year} {name}. Alle rechten voorbehouden."
-    },
-    "megaMenu": {
-      "learnMore": "Meer weten"
+      "rights": "© {year} {name}. Alle rechten voorbehouden.",
+      "tagline": "The E-commerce Performance Company. Klein team, senior mensen die zelf het werk doen."
     }
   }
 }

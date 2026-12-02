@@ -32,7 +32,7 @@ export const industriesFaqs: Faq[] = [
   {
     question: "Is een sectorpagina een andere dienst?",
     answer:
-      "Nee. Dezelfde vier diensten, hetzelfde model. Wat verandert is welke laag je meestal het meeste kost, en dus waar een audit het diepst gaat.",
+      "Nee. Dezelfde diensten, hetzelfde model. Wat verandert is welke laag je meestal het meeste kost, en dus waar een audit het diepst gaat.",
   },
   {
     question: "Wij zitten tussen twee sectoren in. Welke geldt dan?",

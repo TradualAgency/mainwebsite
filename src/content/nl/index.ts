@@ -6,3 +6,4 @@ export * from "./faqs";
 export * from "./pitch";
 export * from "./our-work";
 export * from "./nav";
+export * from "./home";

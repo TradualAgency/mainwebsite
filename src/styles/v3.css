@@ -1,0 +1,136 @@
+/*
+ * Tokens en typestijlen voor het v3-ontwerp (homepage, header en footer), overgenomen uit de Figma
+ * "Homepage v3 — Desktop 1440 (hybrid)". Gescoped onder .hc-root/.hc-dark/.hc-light, dus de
+ * rest van de site merkt hier niets van. Bewust buiten @layer: zo winnen deze klassen van
+ * de h1–h5-basisstijl (Noto Serif, text-primary) uit globals.css.
+ *
+ * .hc-dark en .hc-light zetten dezelfde variabelen; een band kiest zijn thema met één klasse.
+ */
+
+.hc-dark {
+  --hc-bg: #0d1311;
+  --hc-bg-100: #121a17;
+  --hc-border: #233029;
+  --hc-border-strong: #34443c;
+  --hc-fg: #eef0ec;
+  --hc-fg-muted: #a3aca7;
+  --hc-fg-subtle: #76817b;
+  --hc-gold: #c5a96f;
+  --hc-ember: #b5503f;
+}
+
+.hc-light {
+  --hc-bg: #f7f6f2;
+  --hc-bg-100: #ffffff;
+  --hc-border: #e2dfd6;
+  --hc-border-strong: #cfcbc0;
+  --hc-fg: #0d1311;
+  --hc-fg-muted: #55605b;
+  --hc-fg-subtle: #737a76;
+  --hc-gold: #8a6a2f;
+  --hc-ember: #b5503f;
+}
+
+.hc-root {
+  font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  background: #0d1311;
+}
+
+/* In @layer base (net als de h1–h5-regel in globals.css, maar specifieker), zodat de
+   Tailwind-kleurklassen op de koppen winnen. Buiten een layer zou dit élke utility
+   overschrijven en erven de koppen de blauwgrijze bodykleur. */
+@layer base {
+  .hc-root :where(h1, h2, h3, h4, h5) {
+    font-family: inherit;
+    color: var(--hc-fg, inherit);
+  }
+}
+
+/* Typestijlen (Figma "V2/…"). Letter-spacing in em: Figma geeft procenten. */
+.hc-display {
+  font-weight: 600;
+  font-size: clamp(2.75rem, 1.6rem + 4.6vw, 4.75rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+.hc-h2 {
+  font-weight: 600;
+  font-size: clamp(2.125rem, 1.6rem + 2vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+.hc-stat {
+  font-weight: 600;
+  font-size: clamp(2.75rem, 2.2rem + 1.6vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+/* Groot goud cijfer van 72px: resultaatband van de casepagina (Figma 79:929 in 75:1281) en het
+   proof-paneel op het overzicht (75:818). Mobiel 48px. */
+.hc-stat-l {
+  font-weight: 600;
+  font-size: clamp(3rem, 2.2rem + 2.6vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.hc-h3 {
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+.hc-h4 {
+  font-weight: 500;
+  font-size: 1.125rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.hc-body-l {
+  font-weight: 400;
+  font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+.hc-body {
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+}
+.hc-body-s {
+  font-weight: 400;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.hc-button {
+  font-weight: 500;
+  font-size: 0.875rem;
+  line-height: 1.2;
+}
+.hc-mono {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-weight: 400;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+.hc-mono-label {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-weight: 500;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Gloed onder hero en slot-CTA: zelfde radiale verloop als de Figma-laag "Glow". */
+.hc-glow {
+  background: radial-gradient(
+    ellipse 50% 50% at 50% 50%,
+    rgba(197, 169, 111, 0.3) 0%,
+    rgba(104, 108, 73, 0.425) 17.5%,
+    rgba(57, 77, 54, 0.4875) 26.25%,
+    rgba(34, 62, 44, 0.51875) 30.625%,
+    rgba(10, 47, 35, 0.55) 35%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}

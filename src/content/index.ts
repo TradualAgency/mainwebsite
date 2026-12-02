@@ -4,6 +4,7 @@
 
 import type { Locale } from "@/i18n/routing";
 import type {
+  DetailedServiceId,
   Faq,
   GiftQuestion,
   GiftVerdict,
@@ -12,12 +13,14 @@ import type {
   LeakLayer,
   NavItem,
   NavLink,
+  NavMegaChild,
   Pillar,
   PillarId,
   Positioning,
   ProcessStep,
   Service,
   ServiceId,
+  ServiceSummary,
   Unique,
   WorkStep,
 } from "./types";
@@ -53,7 +56,9 @@ function withProcessImages(
   });
 }
 
-export function getServiceById(locale: Locale, id: ServiceId): Service {
+// Volledige legacy-copy van een dienst. Niet voor predictive-layer: die heeft alleen een
+// samenvatting (getServiceSummary) en een eigen paginalaag in src/content/service-pages.
+export function getServiceById(locale: Locale, id: DetailedServiceId): Service {
   const meta = serviceMeta[id];
   const { process, ...text } = copyFor(locale).servicesCopy[id];
   const { processImages, ...rest } = meta;
@@ -64,8 +69,18 @@ export function getServiceById(locale: Locale, id: ServiceId): Service {
   };
 }
 
-export function getServices(locale: Locale): Service[] {
-  return SERVICE_ORDER.map((id) => getServiceById(locale, id));
+// Registerdeel van een dienst (naam, pad, funnelstap, icoon, SEO- en nav-tekst). Bestaat voor
+// alle diensten, dus ook voor predictive-layer.
+export function getServiceSummary(locale: Locale, id: ServiceId): ServiceSummary {
+  const { slug, funnelStep, icon } = serviceMeta[id];
+  const { name, seoTitle, seoDescription, shortName, oneLiner, navDescription } = copyFor(locale).servicesCopy[id];
+  return { id, slug, funnelStep, icon, name, seoTitle, seoDescription, shortName, oneLiner, navDescription };
+}
+
+// Alle diensten in funnelvolgorde (SERVICE_ORDER), als samenvatting: nav, footer, sitemap en
+// kaarten hebben niet meer nodig.
+export function getServices(locale: Locale): ServiceSummary[] {
+  return SERVICE_ORDER.map((id) => getServiceSummary(locale, id));
 }
 
 // ---------- Pijlers ----------
@@ -170,30 +185,35 @@ export function getWorkSteps(locale: Locale): WorkStep[] {
 
 export type Nav = {
   mainNav: NavItem[];
-  headerCta: NavLink;
+  headerCtas: { primary: NavLink; secondary: NavLink };
   footerNav: {
     services: NavLink[];
     industries: NavLink[];
     company: NavLink[];
-    contact: NavLink[];
   };
 };
 
-export function getNav(locale: Locale): Nav {
+// `cases` komt uit Sanity en wordt door de server-wrapper van de header meegegeven (de
+// content-laag zelf haalt niets op). Zonder cases blijft "Our work" een gewone link.
+export function getNav(locale: Locale, { cases = [] }: { cases?: NavMegaChild[] } = {}): Nav {
   const c = copyFor(locale).navCopy;
   const services = getServices(locale);
   const industries = getIndustries(locale);
+  const pillars = getPillars(locale);
 
   return {
     mainNav: [
       {
         label: c.services,
         href: "/services",
+        layout: "indexed",
         children: services.map((s) => ({
           label: s.name,
           href: s.slug,
           description: s.navDescription,
-          icon: s.icon,
+          children: pillars
+            .filter((p) => p.parent === s.id)
+            .map((p) => ({ label: p.name, href: p.slug })),
         })),
         panelIntro: c.servicesPanelIntro,
         panelCta: { label: c.servicesPanelCta, href: "/services" },
@@ -201,20 +221,42 @@ export function getNav(locale: Locale): Nav {
       {
         label: c.industries,
         href: "/industries",
+        layout: "indexed",
         children: industries.map((i) => ({
           label: i.name,
           href: i.slug,
           description: i.navDescription,
-          icon: i.icon,
         })),
         panelIntro: c.industriesPanelIntro,
         panelCta: { label: c.industriesPanelCta, href: "/industries" },
       },
       { label: c.revenueLeak, href: "/revenue-leak" },
-      { label: c.ourWork, href: "/our-work" },
-      { label: c.about, href: "/about" },
+      {
+        label: c.ourWork,
+        href: "/our-work",
+        layout: "cases",
+        children: cases,
+        panelIntro: c.ourWorkPanelIntro,
+        panelCta: { label: c.ourWorkPanelCta, href: "/our-work" },
+      },
+      {
+        label: c.about,
+        href: "/about",
+        layout: "plain",
+        children: [
+          { label: c.about, href: "/about", description: c.aboutDescription },
+          { label: c.insights, href: "/insights", description: c.insightsDescription },
+          { label: c.contact, href: "/contact", description: c.contactDescription },
+          { label: c.bookCall, href: "/book-a-call", description: c.bookCallDescription },
+        ],
+        panelIntro: c.aboutPanelIntro,
+        panelCta: { label: c.aboutPanelCta, href: "/about" },
+      },
     ],
-    headerCta: { label: c.headerCta, href: "/services/revenue-leak-audit" },
+    headerCtas: {
+      primary: { label: c.primaryCta, href: "/services/revenue-leak-audit" },
+      secondary: { label: c.bookCall, href: "/book-a-call" },
+    },
     footerNav: {
       services: services.map((s) => ({ label: s.name, href: s.slug })),
       industries: industries.map((i) => ({ label: i.name, href: i.slug })),
@@ -224,7 +266,6 @@ export function getNav(locale: Locale): Nav {
         { label: c.revenueLeak, href: "/revenue-leak" },
         { label: c.insights, href: "/insights" },
       ],
-      contact: [{ label: c.contact, href: "/contact" }],
     },
   };
 }
@@ -246,3 +287,9 @@ export function getContent(locale: Locale) {
     nav: getNav(locale),
   };
 }
+
+// ---------- Homepage ----------
+// Getter en types staan in eigen bestanden (home.ts, home-types.ts).
+
+export { getHomeCopy } from "./home";
+export type * from "./home-types";

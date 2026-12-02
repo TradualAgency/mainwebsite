@@ -1,86 +1,44 @@
 import type { Metadata } from "next";
-import { TrendingUp } from "lucide-react";
-import { Section } from "@/components/marketing/section";
-import { SectionHeading } from "@/components/marketing/section-heading";
-import { FunnelStepper } from "@/components/marketing/funnel-stepper";
-import { ServiceCardGrid } from "@/components/marketing/service-card";
-import { ComparisonTwoCol } from "@/components/marketing/comparison-two-col";
-import { FaqSection } from "@/components/marketing/faq-section";
-import { CtaBand } from "@/components/marketing/cta-band";
-import { getFaqs, getPositioning, getServices } from "@/content";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { staticAlternates } from "@/lib/seo";
+import { getServicesOverviewPage } from "@/content/service-pages/overview";
+import { PageHero } from "@/components/v3/page-hero";
+import { FaqAccordion } from "@/components/v3/faq-accordion";
+import { CtaBand } from "@/components/v3/cta-band";
+import { RouteIllustration } from "@/containers/services/overview/route-illustration";
+import { ServiceCards } from "@/containers/services/overview/service-cards";
+import { WhereToStart } from "@/containers/services/overview/where-to-start";
+import { Positioning } from "@/containers/services/overview/positioning";
 
 type Props = { params: Promise<{ locale: Locale }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "ServicesPage.metadata" });
+  const { metadata } = getServicesOverviewPage(locale);
   return {
-    title: t("title"),
-    description: t("description"),
+    title: metadata.title,
+    description: metadata.description,
     alternates: staticAlternates(locale, "/services"),
   };
 }
 
+// Overzicht van alle diensten in v3 (Figma "Services — desktop" 37:595, mobiel 37:893): hero met
+// de route-illustratie, de vijf dienstkaarten, "Where to start", positionering, FAQ en slot-CTA.
+// Banden wisselen donker/licht zoals in het ontwerp.
 export default async function ServicesPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations("ServicesPage");
-  const services = getServices(locale);
-  const homepageFaqs = getFaqs(locale).homepage;
-  const positioning = getPositioning(locale);
+  const page = getServicesOverviewPage(locale);
 
   return (
-    <main>
-      <Section tone="light" spacing="lg">
-        <p className="font-heading text-[10px] tracking-[0.18em] uppercase text-accent mb-4">{t("hero.eyebrow")}</p>
-        <h1 className="font-heading text-primary text-[40px] leading-[1.05] md:text-[68px] max-w-4xl mb-6">
-          {t("hero.title")}
-        </h1>
-        <p className="max-w-2xl text-body text-base md:text-lg leading-relaxed">{t("hero.lede")}</p>
-      </Section>
-
-      <Section tone="muted">
-        <SectionHeading eyebrow={t("route.eyebrow")} title={t("route.title")} className="mb-10" />
-        <FunnelStepper tone="light" />
-      </Section>
-
-      <Section tone="dark">
-        <SectionHeading
-          eyebrow={t("all.eyebrow")}
-          title={t("all.title")}
-          intro={t("all.intro")}
-          tone="dark"
-          className="mb-10"
-        />
-        <ServiceCardGrid services={services} tone="dark" />
-      </Section>
-
-      <ComparisonTwoCol
-        eyebrow={positioning.eyebrow}
-        title={
-          <>
-            {positioning.titleLine1}
-            <br />
-            <span className="text-body">{positioning.titleLine2}</span>
-          </>
-        }
-        intro={positioning.intro}
-        left={positioning.left}
-        right={{ icon: TrendingUp, title: positioning.right.title, items: positioning.right.items }}
-      />
-
-      <FaqSection items={homepageFaqs} tone="muted" />
-
-      <CtaBand
-        eyebrow={t("cta.eyebrow")}
-        heading={t("cta.heading")}
-        body={t("cta.body")}
-        primary={{ label: t("cta.primary"), href: "/services/revenue-leak-audit" }}
-        secondary={{ label: t("cta.secondary"), href: "/book-a-call" }}
-      />
-    </main>
+    <div className="hc-root">
+      <PageHero content={page.hero} illustration={<RouteIllustration content={page.illustration} />} />
+      <ServiceCards content={page.services} />
+      <WhereToStart content={page.whereToStart} />
+      <Positioning content={page.positioning} />
+      <FaqAccordion content={page.faq} tone="light" />
+      <CtaBand content={page.cta} />
+    </div>
   );
 }

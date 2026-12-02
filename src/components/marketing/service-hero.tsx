@@ -3,13 +3,13 @@ import { Section } from "@/components/marketing/section";
 import { CtaButton } from "@/components/marketing/cta-button";
 
 // Alleen de velden die de hero gebruikt, zodat zowel een Service als een Pillar past.
-// - Dienst: eyebrow "Naam · Stap n van 4" (funnelStep).
+// - Dienst: eyebrow "Naam · Stap n van 5" (funnelStep).
 // - Pijler: eyebrow "Naam dienst · Naam pijler" (parentName).
 export type ServiceHeroContent = {
   name: string;
   heroTitle: string;
   heroLede: string;
-  funnelStep?: 1 | 2 | 3 | 4;
+  funnelStep?: 1 | 2 | 3 | 4 | 5;
   parentName?: string;
 };
 
@@ -24,7 +24,7 @@ export function ServiceHero({ service, secondary }: ServiceHeroProps) {
   const eyebrow = service.parentName
     ? `${service.parentName} · ${service.name}`
     : service.funnelStep
-      ? `${service.name} · ${t("step", { n: service.funnelStep, total: 4 })}`
+      ? `${service.name} · ${t("step", { n: service.funnelStep, total: 5 })}`
       : service.name;
   return (
     <Section tone="light" spacing="lg">

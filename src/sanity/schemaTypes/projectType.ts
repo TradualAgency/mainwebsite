@@ -41,6 +41,23 @@ export const projectType = defineType({
       validation: Rule => Rule.required()
     }),
     defineField({
+      name: 'cardTitle',
+      title: 'Korte titel (kaarten)',
+      description: 'Optioneel. Eén regel voor de casekaarten en de uitgelichte case, bijvoorbeeld "Paid clicks that finally convert." Leeg = de titel op één regel.',
+      type: 'string',
+      group: 'content',
+      validation: Rule => Rule.max(60).warning('Langer dan 60 tekens past niet op één regel van een kaart.'),
+    }),
+    defineField({
+      name: 'summary',
+      title: 'Samenvatting (uitgelichte case)',
+      description: 'Optioneel. Twee à drie zinnen voor de uitgelichte case op de overzichtspagina. Leeg = de meta description, anders de korte omschrijving.',
+      type: 'text',
+      rows: 2,
+      group: 'content',
+      validation: Rule => Rule.max(240).warning('Houd het kort: langer dan 240 tekens maakt de uitgelichte case te hoog.'),
+    }),
+    defineField({
       name: 'heroDescription',
       title: 'Beschrijving in hero (met opmaak)',
       description: 'Optioneel. Vervangt de beschrijving hierboven in de hero van de casepagina. Enter begint een nieuwe alinea, Shift+Enter een nieuwe regel; lege regels tellen mee.',
@@ -99,6 +116,20 @@ export const projectType = defineType({
       title: 'Branche',
       description: 'Bijvoorbeeld Fashion. Hoort niet in de diensten-tags.',
       type: 'string',
+    }),
+    defineField({
+      name: 'platform',
+      title: 'Platform',
+      description: 'Optioneel. Bijvoorbeeld Shopify of Headless Shopify. Staat naast de klantnaam boven de casekaart.',
+      type: 'string',
+      group: 'content',
+    }),
+    defineField({
+      name: 'markets',
+      title: 'Markten',
+      description: 'Optioneel. Bijvoorbeeld "NL · DE · EN". Wordt als bijschrift op de hero-afbeelding van de casepagina getoond.',
+      type: 'string',
+      group: 'content',
     }),
     defineField({
       name: 'tags',
@@ -326,6 +357,13 @@ export const projectType = defineType({
         })
       ],
       validation: Rule => Rule.max(3)
+    }),
+    defineField({
+      name: 'resultsNote',
+      title: 'Toelichting resultaattegels',
+      description: 'Optioneel, korte regel rechts boven de cijferband, bijvoorbeeld "Measured against the original baseline". Leeg = geen regel.',
+      type: 'string',
+      group: 'results',
     }),
     defineField({
       name: 'quote',
