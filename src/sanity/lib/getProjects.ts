@@ -3,7 +3,8 @@ import { client } from '@/sanity/lib/client';
 import { type Image, type PortableTextBlock } from '@sanity/types';
 import type { Locale } from '@/i18n/routing';
 import { LANG_FILTER, TRANSLATIONS_PROJECTION, translatedSlugQuery, type Translation } from './locale';
-import { hasPlaceholder, isEmptyBlock, isTextBlock, plainText } from '@/lib/case-view';
+import { hasPlaceholder, isTextBlock, plainText } from '@/lib/case-view';
+import { hasContent, withoutPlaceholderBlocks } from './placeholders';
 
 type ProjectImage = Image & { alt?: string };
 // Gallery-items hebben in het schema een caption naast de alt-tekst. _key zit als array-item
@@ -206,40 +207,6 @@ type RawProject = Omit<Project, 'titleLines'>;
 function withTitleLines(project: RawProject): Project {
   const titleLines = (project.title ?? '').split(TITLE_BREAK).map((line) => line.trim()).filter(Boolean);
   return { ...project, title: titleLines.join(' '), titleLines };
-}
-
-// Een tekstblok (alinea, kop of één lijstitem) met een placeholder gaat er in zijn geheel
-// uit; half ingevulde zinnen lezen slechter dan een ontbrekende. Daarnaast:
-// - textSection: weg als de titel een placeholder heeft of als er na het filter geen tekst
-//   overblijft (anders staat er een losse kop);
-// - callout en knop: weg als de tekst, het label of de link een placeholder heeft;
-// - afbeelding: blijft staan, maar een alt-tekst met een placeholder wordt leeggemaakt.
-function withoutPlaceholderBlocks(blocks: PortableTextBlock[]): PortableTextBlock[] {
-  return blocks.flatMap((block): PortableTextBlock[] => {
-    if (isTextBlock(block)) return hasPlaceholder(plainText(block)) ? [] : [block];
-    const fields = block as Record<string, unknown>;
-    const text = (key: string) => (typeof fields[key] === 'string' ? (fields[key] as string) : undefined);
-    switch (block._type) {
-      case 'textSection': {
-        if (hasPlaceholder(text('title'))) return [];
-        const body = Array.isArray(fields.body) ? withoutPlaceholderBlocks(fields.body as PortableTextBlock[]) : [];
-        return hasContent(body) ? [{ ...block, body }] : [];
-      }
-      case 'callout':
-        return [text('text'), text('label')].some(hasPlaceholder) ? [] : [block];
-      case 'button':
-        return [text('label'), text('href')].some(hasPlaceholder) ? [] : [block];
-      case 'image':
-        return hasPlaceholder(text('alt')) ? [{ ...block, alt: undefined }] : [block];
-      default:
-        return [block];
-    }
-  });
-}
-
-// Lege alinea's tellen niet als inhoud, een afbeelding of embed wel.
-function hasContent(blocks: PortableTextBlock[]): boolean {
-  return blocks.some((block) => !isEmptyBlock(block));
 }
 
 function isH2(block: PortableTextBlock): boolean {

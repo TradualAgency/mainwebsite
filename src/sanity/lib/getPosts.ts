@@ -3,6 +3,7 @@ import { client } from '@/sanity/lib/client';
 import { type Image, type PortableTextBlock } from '@sanity/types';
 import type { Locale } from '@/i18n/routing';
 import { LANG_FILTER, TRANSLATIONS_PROJECTION, translatedSlugQuery, type Translation } from './locale';
+import { withoutPlaceholderBlocks } from './placeholders';
 
 type PostImage = Image & { alt?: string };
 
@@ -119,8 +120,11 @@ export async function getPosts(locale: Locale): Promise<Post[]> {
   return await client.fetch<Post[]>(POSTS_QUERY, { locale });
 }
 
+// Redactionele placeholders tussen vierkante haken ("[Placeholder: …]") gaan uit de body, met
+// dezelfde regels als bij cases (src/sanity/lib/placeholders.ts).
 export async function getPostBySlug(slug: string, locale: Locale): Promise<Post | null> {
-  return await client.fetch<Post | null>(POST_QUERY, { slug, locale });
+  const post = await client.fetch<Post | null>(POST_QUERY, { slug, locale });
+  return post?.body ? { ...post, body: withoutPlaceholderBlocks(post.body) } : post;
 }
 
 export async function getRelatedPosts(id: string, categoryIds: string[], locale: Locale): Promise<Post[]> {
