@@ -1,6 +1,6 @@
 import type { SignalsContent } from "@/content/industry-pages/types";
 import { cn } from "@/lib/utils";
-import { Band, CellGrid, SectionLabel } from "@/components/v3/primitives";
+import { Band, CellGrid } from "@/components/v3/primitives";
 
 // "01 — Familiar?" (Figma 46:838): kop plus zes signalen in een raster met 1px lijnen. Onder md één
 // kolom, vanaf md twee, vanaf lg drie (zoals in Figma, 3×2). Elke cel: goud mono-nummer en één zin.
@@ -30,7 +30,6 @@ export function SignalCells({
     <Band tone={tone} id={id}>
       <div className="flex flex-col gap-4 px-6 pt-16 pb-12 md:px-12 md:pt-24 md:pb-16">
         <div className="flex max-w-[760px] flex-col gap-4">
-          <SectionLabel>{content.label}</SectionLabel>
           <h2 className="hc-h2 text-[var(--hc-fg)]">{content.title}</h2>
         </div>
       </div>

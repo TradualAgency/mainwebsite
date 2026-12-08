@@ -1,23 +1,23 @@
 import Image from "next/image";
 import type { AboutImage } from "@/content/company-pages/about";
-import { Band, SectionLabel } from "@/components/v3/primitives";
+import { Band } from "@/components/v3/primitives";
 import { cn } from "@/lib/utils";
 
 // Tweekoloms band met beeld van /about: "Where it started" (Figma 98:828, mobiel 99:1146) en
-// "The team" (98:1040, mobiel 99:1174). Vanaf lg links een kolom van 440px met label, H2 en
+// "The team" (98:1040, mobiel 99:1174). Vanaf lg links een kolom van 440px met H2 en
 // optionele alinea's (lijn rechts, zoals ChecklistSplit), rechts het beeld met daaronder
 // `children`, beide max. 646px breed. Onder lg gestapeld in de volgorde van het mobiele ontwerp:
 // kop, alinea's, beeld, children. Het beeld houdt zijn eigen verhouding (gelijk aan het Figma-vak).
 export function ImageSplit({
   tone,
-  label,
   title,
   paragraphs,
   image,
   children,
 }: {
   tone: "dark" | "light";
-  label: string;
+  /** Wordt niet meer getoond (geen eyebrows boven H2's). */
+  label?: string;
   title: string;
   /** Alinea's onder de kop: links op desktop, tussen kop en beeld op mobiel. */
   paragraphs?: string[];
@@ -34,7 +34,6 @@ export function ImageSplit({
           hasParagraphs ? "lg:pb-4" : "lg:row-span-2 lg:pb-24"
         )}
       >
-        <SectionLabel>{label}</SectionLabel>
         <h2 className="hc-h2 text-[var(--hc-fg)]">{title}</h2>
       </div>
       {hasParagraphs && (

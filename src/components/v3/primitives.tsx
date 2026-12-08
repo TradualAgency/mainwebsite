@@ -47,15 +47,17 @@ export function SectionLabel({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** Kop van een sectie: label, H2, intro en optioneel een knop rechtsonder. */
+/**
+ * Kop van een sectie: H2, intro en optioneel een knop rechtsonder. `label` wordt niet meer
+ * getoond (geen eyebrows boven H2's); de prop blijft optioneel voor bestaande aanroepen.
+ */
 export function SectionHeader({
-  label,
   title,
   intro,
   note,
   action,
 }: {
-  label: React.ReactNode;
+  label?: React.ReactNode;
   title: string;
   intro?: string;
   note?: string;
@@ -64,7 +66,6 @@ export function SectionHeader({
   return (
     <div className="flex flex-col gap-8 px-6 pt-16 pb-12 md:px-12 md:pt-24 md:pb-16 lg:flex-row lg:items-end lg:justify-between">
       <div className="flex max-w-[720px] flex-col gap-4">
-        <SectionLabel>{label}</SectionLabel>
         <h2 className="hc-h2 text-[var(--hc-fg)]">{title}</h2>
         {intro && <p className="hc-body-l max-w-[640px] text-[var(--hc-fg-muted)]">{intro}</p>}
         {note && <p className="hc-mono text-[var(--hc-fg-subtle)]">{note}</p>}

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 import type { HomeSelfTest } from "@/content";
 import { fillTemplate } from "@/lib/fill-template";
-import { Band, ConceptButton, SectionLabel } from "@/components/v3/primitives";
+import { Band, ConceptButton } from "@/components/v3/primitives";
 
 type Answer = "yes" | "no" | null;
 
@@ -39,7 +39,6 @@ export function SelfTest({ selfTest }: { selfTest: HomeSelfTest }) {
   return (
     <Band tone="dark" innerClassName="grid lg:grid-cols-2">
       <div className="flex flex-col gap-6 border-b border-[var(--hc-border)] px-6 py-16 md:px-12 md:py-24 lg:border-r lg:border-b-0">
-        <SectionLabel>{selfTest.label}</SectionLabel>
         <h2 className="hc-h2 max-w-[493px] text-[var(--hc-fg)]">{selfTest.title}</h2>
         <p className="hc-body-l max-w-[493px] text-[var(--hc-fg-muted)]">{selfTest.intro}</p>
         <div className="flex items-center gap-3">

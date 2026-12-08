@@ -1,5 +1,5 @@
 import type { ChecklistContent } from "@/content/service-pages/types";
-import { Band, SectionLabel } from "./primitives";
+import { Band } from "./primitives";
 import { CheckList } from "./check-list";
 
 // "What you get" (Figma 41:998): kop links in een kolom van 440px met een lijn rechts, de lijst
@@ -16,7 +16,6 @@ export function ChecklistSplit({
   return (
     <Band tone={tone} id={id} innerClassName="flex flex-col lg:flex-row">
       <div className="flex flex-col gap-4 px-6 pt-16 pb-4 md:px-12 md:pt-24 lg:w-[440px] lg:shrink-0 lg:border-r lg:border-[var(--hc-border)] lg:pb-24">
-        <SectionLabel>{content.label}</SectionLabel>
         <h2 className="hc-h2 text-[var(--hc-fg)]">{content.title}</h2>
         {content.intro && <p className="hc-body text-[var(--hc-fg-muted)]">{content.intro}</p>}
       </div>

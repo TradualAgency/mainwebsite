@@ -1,6 +1,6 @@
 import type { HomeShowcase } from "@/content";
 import { LeakBar } from "./leak-bar";
-import { Band, SectionLabel } from "@/components/v3/primitives";
+import { Band } from "@/components/v3/primitives";
 import { ShowcaseVideo } from "./showcase-video";
 
 // Band 02 · Showcase (Figma 15:598): F1-video links, leak-dashboard rechts.
@@ -28,7 +28,6 @@ export function Showcase({ showcase }: { showcase: HomeShowcase }) {
 
       <div className="flex flex-col justify-between gap-8 p-6 md:p-12">
         <div className="flex flex-col gap-8">
-          <SectionLabel>{dashboard.label}</SectionLabel>
           <div className="flex flex-col gap-2">
             <h2 className="hc-stat text-[var(--hc-fg)]">{dashboard.title}</h2>
             <p className="hc-mono text-[var(--hc-fg-subtle)]">{dashboard.caption}</p>

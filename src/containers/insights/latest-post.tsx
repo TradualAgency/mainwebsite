@@ -1,12 +1,12 @@
 import type { InsightsLatestContent } from "@/content/company-pages/insights";
 import { fillTemplate } from "@/lib/fill-template";
-import { Band, SectionLabel } from "@/components/v3/primitives";
+import { Band } from "@/components/v3/primitives";
 import { CardLink } from "@/components/v3/post-card";
 import type { PostCardView } from "./post-view";
 
 // "01 — Latest" op /insights (Figma 101:894, mobiel 102:967): de nieuwste post uitgelicht.
 //
-// - Vanaf lg twee cellen: links label, meta, titel (H2-maat), volledig excerpt en link; rechts het
+// - Vanaf lg twee cellen: links meta, titel (H2-maat), volledig excerpt en link; rechts het
 //   beeld (16:10), verticaal gecentreerd.
 // - Daaronder één kolom zoals het mobiele frame: titel boven beeld, dan meta, excerpt en link. De
 //   meta staat daarom twee keer in de DOM (één per breakpoint, de andere display:none).
@@ -36,7 +36,6 @@ export function LatestPost({ content, post }: { content: InsightsLatestContent; 
   return (
     <Band tone="light" innerClassName="group relative grid lg:grid-cols-2">
       <div className="flex flex-col gap-4 px-6 pt-16 pb-12 md:px-12 lg:gap-5 lg:border-r lg:border-[var(--hc-border)] lg:py-24">
-        <SectionLabel>{content.label}</SectionLabel>
         <Meta post={post} byline={content.byline} className="hidden lg:block" />
         <h2 className="hc-h2 text-[var(--hc-fg)]">{post.title}</h2>
         <PostImage post={post} className="mt-4 lg:hidden" />

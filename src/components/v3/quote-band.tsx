@@ -1,7 +1,6 @@
 import { Band } from "./primitives";
 
-// Citaatband (Figma 75:919 op het overzicht, 79:976 op de casepagina; mobiel 81:934): label, dan
-// een gouden lijn van 2px naast citaat en naam. Desktop 112px boven en onder, mobiel 48px.
+// Citaatband (Figma 75:919 op het overzicht, 79:976 op de casepagina; mobiel 81:934): een gouden lijn van 2px naast citaat en naam. Desktop 112px boven en onder, mobiel 48px.
 
 // Dubbele aanhalingstekens (recht, krul, laag, guillemets) mogen altijd weg aan de randen.
 const DOUBLE_QUOTES = /^["“”„«»\s]+|["“”„«»\s]+$/g;
@@ -17,20 +16,18 @@ export function normaliseQuote(text: string): string {
 }
 
 export function QuoteBand({
-  label,
   text,
   attribution,
   id,
 }: {
-  label: string;
+  /** Wordt niet meer getoond (geen eyebrows); blijft optioneel voor bestaande aanroepen. */
+  label?: string;
   text: string;
   attribution?: string;
   id?: string;
 }) {
   return (
     <Band tone="dark" id={id} innerClassName="flex flex-col gap-6 px-6 py-12 md:px-12 md:py-[112px]">
-      {/* Label in goud zonder blokje ervoor (Figma 75:921 en 79:978), anders dan de sectielabels. */}
-      <p className="hc-mono-label text-[var(--hc-gold)]">{label}</p>
       {/* Gouden lijn (Figma 77:991) als linkerrand van de figure, dus even hoog als citaat plus naam.
           blockquote en figcaption zijn directe kinderen, zoals HTML dat voor figcaption eist. */}
       <figure className="flex flex-col gap-4 border-l-2 border-[var(--hc-gold)] pl-4 md:gap-6 md:pl-8">
